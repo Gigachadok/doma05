@@ -1,6 +1,6 @@
 // Фото товаров клади в папку images. Имена файлов указаны в поле image.
 const products=[
-{name:"Столовый сервиз",category:"Посуда",price:"Цена уточняется",image:"serviz.jpg"},
+{name:"Столовый сервиз",category:"Посуда",price:"Цена уточняется",image:"serviz2.png"},
 {name:"Стеклянный чайник с фильтром",category:"Чайники",price:"Цена уточняется",image:"teapot.jpg"},
 {name:"Набор столовых приборов",category:"Столовые приборы",price:"Цена уточняется",image:"cutlery.jpg"},
 {name:"Керамическая ваза",category:"Для дома",price:"Цена уточняется",image:"vase.jpg"},
