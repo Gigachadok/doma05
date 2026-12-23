@@ -1,23 +1,85 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f3ee"><title>ДомА — вещи для дома</title>
-<link rel="stylesheet" href="style.css"></head>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171915">
+  <meta name="description" content="DOMA — посуда, сервировка и предметы для дома. Выразительные вещи для красивой повседневности.">
+  <title>DOMA — вещи, которые остаются</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header class="header"><a class="logo" href="#">Дом<span>А</span></a>
-<nav id="nav"><a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#contacts">Контакты</a></nav>
-<button id="menu" aria-label="Меню">☰</button></header>
-<main>
-<section class="hero"><div><p class="eyebrow">ПРОСТРАНСТВО ДЛЯ ВАЖНОГО</p>
-<h1>Дом начинается<br>с деталей<span>.</span></h1><p class="lead">Посуда и предметы, которые делают каждый день немного уютнее.</p>
-<a class="button" href="#catalog">Смотреть каталог ↘</a></div>
-<div class="hero-photo"><img src="images/hero.jpg" alt="Посуда для дома" onerror="this.style.display='none';this.parentElement.classList.add('missing')"><small>DOMA / HOME GOODS</small><p>Положи главное фото в images/hero.jpg</p></div></section>
-<section class="categories"><p class="eyebrow">ВЫБИРАЙТЕ СВОЁ</p><h2>Категории</h2><div class="category-grid">
-<button data-category="Посуда">Посуда ↗</button><button data-category="Чайники">Чайники ↗</button>
-<button data-category="Столовые приборы">Столовые приборы ↗</button><button data-category="Для дома">Для дома ↗</button></div></section>
-<section class="catalog" id="catalog"><div class="catalog-head"><div><p class="eyebrow">ПОДБРАНО ДЛЯ ВАС</p><h2>Каталог</h2></div>
-<div><input id="search" placeholder="Найти товар..."><select id="filter"><option>Все</option><option>Посуда</option><option>Чайники</option><option>Столовые приборы</option><option>Для дома</option></select></div></div>
-<div class="products" id="products"></div><p class="note">Демонстрационные товары. Цены и наличие уточняются в магазине.</p></section>
-<section class="about" id="about"><div class="about-logo">Д<span>А</span></div><div><p class="eyebrow">ДОМ — ЭТО ОЩУЩЕНИЕ</p><h2>Красота в простых вещах.</h2><p>Предметы для семейных ужинов, утреннего чая и маленьких домашних ритуалов.</p></div></section>
-</main><footer id="contacts"><a class="logo" href="#">Дом<span>А</span></a><p>Посуда и товары для дома</p><small>Адрес:ул.Чкалова 8 * Ежедневно с 9 до 18</small><hr><small>© <span id="year"></span> ДомА</small></footer>
-<script src="app.js"></script></body></html>
+  <div class="topline"><span>ВЕЩИ ДЛЯ ЖИЗНИ, А НЕ ДЛЯ ПОЛКИ</span><span class="topline-mark">DOMA STUDIO <b>✳</b></span><span>НАЙДИТЕ СВОЁ</span></div>
+  <header class="header" id="top">
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
+    <a class="wordmark" href="#top" aria-label="DOMA — главная">do<span>m</span>a<sup>®</sup></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#collections">НАПРАВЛЕНИЯ</a><a href="#catalog">КАТАЛОГ</a><a href="#story">ФИЛОСОФИЯ</a><a href="#visit">МАГАЗИН</a>
+    </nav>
+    <div class="header-tools"><button class="search-trigger" id="openSearch" aria-label="Открыть поиск"><span>ПОИСК</span><b>⌕</b></button><a class="favs-link" href="#catalog">ИЗБРАННОЕ <span id="favCount">0</span></a></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="pulse"></span> ПРЕДМЕТЫ ДЛЯ ДОМА / 2026</div>
+        <h1>Жить.<br>Чувствовать.<br><em>Выбирать.</em></h1>
+        <p class="hero-lead">Дом складывается из деталей. Мы собираем те, к которым хочется возвращаться каждый день.</p>
+        <a class="round-link" href="#collections"><span>ОТКРЫТЬ КОЛЛЕКЦИИ</span><b>↘</b></a>
+        <div class="hero-foot"><span>01 — 04</span><span>ПОВСЕДНЕВНОСТЬ В НОВОМ СВЕТЕ</span></div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=1800&q=90" alt="Эстетичная сервировка стола" fetchpriority="high">
+        <div class="hero-stamp"><span>THE ART OF</span><strong>EVERY<br>DAY</strong><i>✳</i></div>
+        <div class="hero-image-note">FORM / FUNCTION / FEELING</div>
+      </div>
+      <div class="hero-side">DOMA — ПРЕДМЕТЫ С ХАРАКТЕРОМ</div>
+    </section>
+
+    <div class="ticker" aria-label="DOMA — искусство повседневности"><div class="ticker-track">
+      <span>НЕ ПРОСТО ВЕЩИ</span><b>✳</b><span>ВАША ИСТОРИЯ</span><b>✳</b><span>КРАСОТА В ДЕТАЛЯХ</span><b>✳</b><span>НЕ ПРОСТО ВЕЩИ</span><b>✳</b><span>ВАША ИСТОРИЯ</span><b>✳</b><span>КРАСОТА В ДЕТАЛЯХ</span><b>✳</b>
+    </div></div>
+
+    <section class="intro section-wrap" id="story">
+      <div class="intro-index">[ A NOTE FROM DOMA ]</div>
+      <div class="intro-content"><p class="eyebrow">НАША ФИЛОСОФИЯ</p><h2>Особенное —<br><em>в обычном.</em></h2></div>
+      <div class="intro-bottom"><p>Утренний кофе. Большой семейный стол. Ваза, которую не хочется убирать. Мы верим: вещи вокруг нас задают настроение жизни — и заслуживают быть выбранными с любовью.</p><span>МЕНЬШЕ СЛУЧАЙНОГО.<br>БОЛЬШЕ ВАШЕГО.</span></div>
+    </section>
+
+    <section class="collections section-wrap" id="collections">
+      <div class="section-heading"><div><p class="eyebrow">01 / НАЙДИТЕ СВОЙ РИТМ</p><h2>Всё начинается<br><em>с деталей.</em></h2></div><p class="heading-aside">Предметы, которые<br>создают атмосферу.</p></div>
+      <div class="collection-grid">
+        <a class="collection collection-main" href="#catalog" data-jump="Посуда"><img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1400&q=88" alt="Посуда и сервировка" loading="lazy"><span class="collection-number">01 / TABLE</span><span class="collection-name">Посуда <b>↗</b></span><span class="collection-desc">Для встреч, которые хочется продлить</span></a>
+        <a class="collection collection-tea" href="#catalog" data-jump="Чайники"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1100&q=88" alt="Чайная посуда" loading="lazy"><span class="collection-number">02 / TEA</span><span class="collection-name">Чайная пауза <b>↗</b></span></a>
+        <a class="collection collection-detail" href="#catalog" data-jump="Столовые приборы"><img src="https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=1100&q=88" alt="Детали сервировки" loading="lazy"><span class="collection-number">03 / DETAILS</span><span class="collection-name">Детали стола <b>↗</b></span></a>
+        <a class="collection collection-home" href="#catalog" data-jump="Для дома"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=88" alt="Интерьер и предметы для дома" loading="lazy"><span class="collection-number">04 / LIVING</span><span class="collection-name">Для дома <b>↗</b></span></a>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog"><div class="section-wrap">
+      <div class="catalog-top"><div><p class="eyebrow">02 / ВЫБРАННОЕ DOMA</p><h2>Предметы<br><em>с настроением.</em></h2></div><div class="catalog-note"><span>CURATED OBJECTS</span><p>Листайте, выбирайте,<br>сохраняйте понравившееся.</p></div></div>
+      <div class="catalog-controls"><div class="filters" id="filters"><button class="selected" data-filter="Все">ВСЁ</button><button data-filter="Посуда">ПОСУДА</button><button data-filter="Чайники">ЧАЙНИКИ</button><button data-filter="Столовые приборы">ПРИБОРЫ</button><button data-filter="Для дома">ДЛЯ ДОМА</button></div><label class="catalog-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск предмета" aria-label="Поиск предмета"></label></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="catalog-disclaimer"><span>ВАЖНО</span> Каталог демонстрационный: фотографии и названия показывают стиль оформления, но не подтверждают наличие товара или его стоимость.</p>
+    </div></section>
+
+    <section class="manifesto">
+      <div class="manifesto-image"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1600&q=88" alt="Фактура керамики и предметы ручной работы" loading="lazy"><span>OBJECTS WITH SOUL / DOMA</span></div>
+      <div class="manifesto-copy"><p class="eyebrow">03 / МЫ ВЫБИРАЕМ ОЩУЩЕНИЯ</p><h2>Не на один<br>сезон.<br><em>На каждый день.</em></h2><p>Нам близки выразительные формы, приятные фактуры и вещи, которые становятся частью личных историй. Не громче интерьера — точнее него.</p><a class="round-link round-link-dark" href="#visit"><span>ПОЗНАКОМИТЬСЯ С DOMA</span><b>↗</b></a><span class="manifesto-aside">A MORE THOUGHTFUL EVERYDAY.</span></div>
+    </section>
+
+    <section class="visit section-wrap" id="visit">
+      <div class="visit-heading"><p class="eyebrow">04 / ПРИХОДИТЕ В ГОСТИ</p><h2>Увидимся<br><em>в DOMA.</em></h2><p>Вещи лучше рассматривать вживую. Заходите — будем рады помочь найти то самое.</p><div class="visit-scribble">до встречи <span>↘</span></div></div>
+      <div class="visit-card"><div class="visit-card-top"><span>НАШ МАГАЗИН</span><span>DOMA / 01</span></div><div class="visit-card-label">АДРЕС</div><h3>Чкалова, 8А</h3><p>Ежедневно <i>·</i> 09:00–18:00</p><div class="visit-divider"></div><a href="https://yandex.ru/maps/?text=%D0%A7%D0%BA%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%208%D0%90" target="_blank" rel="noopener noreferrer"><span>ПОСТРОИТЬ МАРШРУТ</span><b>↗</b></a><div class="card-orbit">D</div></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-top"><a class="wordmark footer-logo" href="#top">do<span>m</span>a<sup>®</sup></a><p>Дом — это не адрес.<br>Это то, что вы в нём создаёте.</p><div class="footer-links"><a href="#collections">Направления</a><a href="#catalog">Каталог</a><a href="#visit">Магазин</a></div></div><div class="footer-bottom"><span>ЧКАЛОВА, 8А <i>·</i> ЕЖЕДНЕВНО 09:00–18:00</span><span>© <b id="year"></b> DOMA. ВСЁ ДЛЯ ДОМА.</span><a href="#top">НАВЕРХ ↑</a></div></footer>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true"><div class="search-dialog"><button class="close-search" id="closeSearch" aria-label="Закрыть поиск">×</button><p class="eyebrow">ПОИСК ПО КАТАЛОГУ</p><input id="overlayInput" type="search" placeholder="Что ищем?"><p>Введите название предмета или категорию.</p></div></div>
+  <div class="product-modal" id="productModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-content"><button class="modal-close" data-close aria-label="Закрыть">×</button><img id="modalImage" alt=""><div class="modal-info"><p class="eyebrow" id="modalCategory"></p><h2 id="modalName"></h2><p class="modal-price">Уточняйте наличие и стоимость в магазине.</p><button class="modal-fav" id="modalFav">♡ ДОБАВИТЬ В ИЗБРАННОЕ</button></div></div></div>
+  <script src="app.js"></script>
+</body></html>
