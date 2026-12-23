@@ -1,31 +1,22 @@
-// Фото товаров клади в папку images. Имена файлов указаны в поле image.
 const products=[
-{name:"Столовый сервиз",category:"Посуда",price:"Цена уточняется",image:"serviz2.png"},
-{name:"Стеклянный чайник с фильтром",category:"Чайники",price:"Цена уточняется",image:"teapot.jpg"},
-{name:"Набор столовых приборов",category:"Столовые приборы",price:"Цена уточняется",image:"cutlery.jpg"},
-{name:"Керамическая ваза",category:"Для дома",price:"Цена уточняется",image:"vase.jpg"},
-{name:"Чашки для завтрака",category:"Посуда",price:"Цена уточняется",image:"cups.jpg"},
-{name:"Заварочный чайник",category:"Чайники",price:"Цена уточняется",image:"tea-pot-2.jpg"},
-{name:"Поднос для сервировки",category:"Для дома",price:"Цена уточняется",image:"tray.jpg"},
-{name:"Ложки и вилки",category:"Столовые приборы",price:"Цена уточняется",image:"spoons.jpg"}
+ {id:1,name:'Тарелка из натуральной керамики',category:'Посуда',image:'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=85',description:'Спокойная форма и выразительная фактура для повседневной сервировки.'},
+ {id:2,name:'Стеклянный чайник',category:'Чайники',image:'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85',description:'Лаконичный предмет для неспешных чайных пауз.'},
+ {id:3,name:'Столовые приборы',category:'Столовые приборы',image:'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=900&q=85',description:'Функциональные детали, которые завершают сервировку.'},
+ {id:4,name:'Декоративная ваза',category:'Для дома',image:'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=85',description:'Небольшой акцент для полки, стола или консоли.'},
+ {id:5,name:'Чашка для утреннего кофе',category:'Посуда',image:'https://images.unsplash.com/photo-1514228742587-6b1558faca3d?auto=format&fit=crop&w=900&q=85',description:'Любимая чашка может стать частью маленького ежедневного ритуала.'},
+ {id:6,name:'Посуда для сервировки',category:'Посуда',image:'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=900&q=85',description:'Предметы для встреч за одним столом.'},
+ {id:7,name:'Детали домашнего интерьера',category:'Для дома',image:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',description:'Тёплые фактуры и простые формы для пространства.'},
+ {id:8,name:'Заварочный чайник',category:'Чайники',image:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=85',description:'Для спокойного начала дня и долгих разговоров.'}
 ];
-const grid=document.getElementById("products"),search=document.getElementById("search"),filter=document.getElementById("filter");
-function render(){
- const q=search.value.trim().toLowerCase(),cat=filter.value;
- const shown=products.filter(p=>(cat==="Все"||p.category===cat)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
- grid.replaceChildren();
- if(!shown.length){const e=document.createElement("p");e.textContent="Ничего не найдено.";grid.append(e);return}
- shown.forEach(p=>{
-  const card=document.createElement("article"),pic=document.createElement("div"),img=document.createElement("img"),info=document.createElement("div");
-  card.className="product-card";pic.className="product-image";img.src="images/"+p.image;img.alt=p.name;img.loading="lazy";
-  img.onerror=()=>{img.remove();const s=document.createElement("span");s.className="placeholder";s.textContent="ДомА";pic.append(s)};
-  pic.append(img);info.className="product-info";
-  const c=document.createElement("div"),n=document.createElement("div"),price=document.createElement("div");
-  c.className="product-category";c.textContent=p.category;n.className="product-name";n.textContent=p.name;price.className="price";price.textContent=p.price;
-  info.append(c,n,price);card.append(pic,info);grid.append(card);
- });
-}
-search.addEventListener("input",render);filter.addEventListener("change",render);
-document.querySelectorAll(".category-grid button").forEach(b=>b.addEventListener("click",()=>{filter.value=b.dataset.category;render();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}));
-document.getElementById("menu").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
-document.getElementById("year").textContent=new Date().getFullYear();render();
+const grid=document.getElementById('productGrid'),search=document.getElementById('searchInput');let active='Все',selectedProduct=null;let favourites=new Set();
+try{favourites=new Set(JSON.parse(localStorage.getItem('doma-favourites')||'[]'));}catch{}
+function saveFav(){try{localStorage.setItem('doma-favourites',JSON.stringify([...favourites]));}catch{}document.getElementById('favCount').textContent=favourites.size;}
+function render(){const q=search.value.trim().toLocaleLowerCase('ru');const list=products.filter(p=>(active==='Все'||p.category===active)&&(!q||(p.name+' '+p.category).toLocaleLowerCase('ru').includes(q)));grid.replaceChildren();if(!list.length){const empty=document.createElement('div');empty.className='empty-state';empty.textContent='Ничего не найдено. Попробуйте другой запрос.';grid.append(empty);return;}list.forEach(p=>{const card=document.createElement('article');card.className='product-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Подробнее: '+p.name);const picture=document.createElement('div');picture.className='product-picture';const img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';img.onerror=()=>{img.remove();picture.style.background='#deded3';};const fav=document.createElement('button');fav.className='product-fav'+(favourites.has(p.id)?' is-fav':'');fav.textContent=favourites.has(p.id)?'♥':'♡';fav.setAttribute('aria-label',favourites.has(p.id)?'Убрать из избранного':'Добавить в избранное');fav.addEventListener('click',e=>{e.stopPropagation();toggleFav(p.id);render();});picture.append(img,fav);const details=document.createElement('div');details.className='product-details';const cat=document.createElement('div');cat.className='product-category';cat.textContent=p.category.toUpperCase();const name=document.createElement('div');name.className='product-name';name.textContent=p.name;const price=document.createElement('div');price.className='product-price';price.textContent='Уточняйте в магазине';details.append(cat,name,price);card.append(picture,details);card.addEventListener('click',()=>openProduct(p));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProduct(p);}});grid.append(card);});saveFav();}
+function toggleFav(id){favourites.has(id)?favourites.delete(id):favourites.add(id);saveFav();}
+function openProduct(p){selectedProduct=p;document.getElementById('modalImage').src=p.image;document.getElementById('modalImage').alt=p.name;document.getElementById('modalCategory').textContent=p.category.toUpperCase();document.getElementById('modalName').textContent=p.name;updateModalFav();document.getElementById('productModal').classList.add('open');document.getElementById('productModal').setAttribute('aria-hidden','false');document.body.classList.add('menu-open');document.getElementById('modalFav').focus();}
+function updateModalFav(){const b=document.getElementById('modalFav');b.textContent=(favourites.has(selectedProduct.id)?'♥ В ИЗБРАННОМ':'♡ ДОБАВИТЬ В ИЗБРАННОЕ');}
+function closeModal(){document.getElementById('productModal').classList.remove('open');document.getElementById('productModal').setAttribute('aria-hidden','true');document.body.classList.remove('menu-open');}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('selected',x===b));render();}));
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>{active=a.dataset.jump;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('selected',b.dataset.filter===active));render();}));
+search.addEventListener('input',render);document.getElementById('menuToggle').addEventListener('click',()=>{const nav=document.getElementById('mainNav'),open=nav.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',String(open));});document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('mainNav').classList.remove('open');document.getElementById('menuToggle').setAttribute('aria-expanded','false');}));
+const overlay=document.getElementById('searchOverlay');function showSearch(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');setTimeout(()=>document.getElementById('overlayInput').focus(),50);}function hideSearch(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');}document.getElementById('openSearch').addEventListener('click',showSearch);document.getElementById('closeSearch').addEventListener('click',hideSearch);document.getElementById('overlayInput').addEventListener('input',e=>{search.value=e.target.value;render();});document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeModal));document.getElementById('modalFav').addEventListener('click',()=>{toggleFav(selectedProduct.id);updateModalFav();render();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideSearch();closeModal();}});document.getElementById('year').textContent=new Date().getFullYear();saveFav();render();
